@@ -1,0 +1,5 @@
+## Sugar for Simple Functions {#sugar-for-simple-functions}
+
+Lean includes a notation for describing simple functions using anonymous placeholders rather than `fun`. When `·` occurs as part of a term, the nearest enclosing parentheses become a function with the `·` as its argument. If the parentheses include multiple placeholders without other intervening parentheses, then they are made into arguments from left to right. Here are a few examples:
+
+Nested parentheses introduce new functions. In the following example, two different lambda expressions are created:

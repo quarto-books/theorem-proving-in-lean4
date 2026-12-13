@@ -1,0 +1,3 @@
+## Structuring conversion tactics {#structuring-conversion-tactics}
+
+Curly brackets and `.` can also be used in `conv` mode to structure tactics:

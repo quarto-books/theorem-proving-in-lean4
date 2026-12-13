@@ -1,0 +1,19 @@
+## Namespaces {#namespaces}
+
+Lean provides you with the ability to group definitions into nested, hierarchical *namespaces*:
+
+When you declare that you are working in the namespace `Foo`, every identifier you declare has a full name with prefix “`Foo.`”. Within the namespace, you can refer to identifiers by their shorter names, but once you end the namespace, you have to use the longer names. Unlike `section`, namespaces require a name. There is only one anonymous namespace at the root level.
+
+The `open` command brings the shorter names into the current context. Often, when you import a module, you will want to open one or more of the namespaces it contains, to have access to the short identifiers. But sometimes you will want to leave this information protected by a fully qualified name, for example, when they conflict with identifiers in another namespace you want to use. Thus namespaces give you a way to manage names in your working environment.
+
+For example, Lean groups definitions and theorems involving lists into a namespace `List`.
+
+The command `open List` allows you to use the shorter names:
+
+Like sections, namespaces can be nested:
+
+Namespaces that have been closed can later be reopened, even in another file:
+
+Like sections, nested namespaces have to be closed in the order they are opened. Namespaces and sections serve different purposes: namespaces organize data and sections declare variables for insertion in definitions. Sections are also useful for delimiting the scope of commands such as `set_option` and `open`.
+
+In many respects, however, a `namespace`` ... ``end` block behaves the same as a `section`` ... ``end` block. In particular, if you use the `variable` command within a namespace, its scope is limited to the namespace. Similarly, if you use an `open` command within a namespace, its effects disappear when the namespace is closed.

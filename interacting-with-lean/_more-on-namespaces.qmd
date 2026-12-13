@@ -1,0 +1,25 @@
+## More on Namespaces {#more-on-namespaces}
+
+In Lean, identifiers are given by hierarchical *names* like `Foo.Bar.baz`. We saw in [Namespaces](dependent-type-theory.qmd#namespaces) that Lean provides mechanisms for working with hierarchical names. The command `namespace`` Foo` causes `Foo` to be prepended to the name of each definition and theorem until `end`` Foo` is encountered. The command `open`` Foo` then creates temporary *aliases* to definitions and theorems that begin with prefix `Foo`.
+
+The following definition
+
+is treated as a macro, and expands to
+
+Although the names of theorems and definitions have to be unique, the aliases that identify them do not. When we open a namespace, an identifier may be ambiguous. Lean tries to use type information to disambiguate the meaning in context, but you can always disambiguate by giving the full name. To that end, the string `_root_` is an explicit description of the empty prefix.
+
+We can prevent the shorter alias from being created by using the `protected` keyword:
+
+This is often used for names like `Nat.rec` and `Nat.recOn`, to prevent overloading of common names.
+
+The `open` command admits variations. The command
+
+creates aliases for only the identifiers listed. The command
+
+creates aliases for everything in the `Nat` namespace *except* the identifiers listed.
+
+creates aliases renaming `Nat.mul` to `times` and `Nat.add` to `plus`.
+
+It is sometimes useful to `export` aliases from one namespace to another, or to the top level. The command
+
+creates aliases for `succ`, `add`, and `sub` in the current namespace, so that whenever the namespace is open, these aliases are available. If this command is used outside a namespace, the aliases are exported to the top level.

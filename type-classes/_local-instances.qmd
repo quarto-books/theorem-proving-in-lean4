@@ -1,0 +1,7 @@
+## Local Instances {#local-instances}
+
+Type classes are implemented using attributes in Lean. Thus, you can use the `local` modifier to indicate that they only have effect until the current `section` or `namespace` is closed, or until the end of the current file.
+
+You can also temporarily disable an instance using the `attribute` command until the current `section` or `namespace` is closed, or until the end of the current file.
+
+We recommend you only use this command to diagnose problems.

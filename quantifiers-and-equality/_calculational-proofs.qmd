@@ -1,0 +1,51 @@
+## Calculational Proofs {#calculational-proofs}
+
+A calculational proof is just a chain of intermediate results that are meant to be composed by basic principles such as the transitivity of equality. In Lean, a calculational proof starts with the keyword `calc`, and has the following syntax:
+
+```
+calc
+  <expr>_0  'op_1'  <expr>_1  ':='  <proof>_1
+  '_'       'op_2'  <expr>_2  ':='  <proof>_2
+  ...
+  '_'       'op_n'  <expr>_n  ':='  <proof>_n
+
+```
+
+Note that the `calc` relations all have the same indentation. Each `<proof>_i` is a proof for `<expr>_{i-1} op_i <expr>_i`.
+
+We can also use `_` in the first relation (right after `<expr>_0`) which is useful to align the sequence of relation/proof pairs:
+
+```
+calc <expr>_0
+    '_' 'op_1' <expr>_1 ':=' <proof>_1
+    '_' 'op_2' <expr>_2 ':=' <proof>_2
+    ...
+    '_' 'op_n' <expr>_n ':=' <proof>_n
+
+```
+
+Here is an example:
+
+This style of writing proofs is most effective when it is used in conjunction with the `simp` and `rw` tactics, which are discussed in greater detail in the next chapter. For example, using `rw` for rewrite, the proof above could be written as follows:
+
+Essentially, the `rw` tactic uses a given equality (which can be a hypothesis, a theorem name, or a complex term) to “rewrite” the goal. If doing so reduces the goal to an identity `t = t`, the tactic applies reflexivity to prove it.
+
+Rewrites can be applied sequentially, so that the proof above can be shortened to this:
+
+Or even this:
+
+The `simp` tactic, instead, rewrites the goal by applying the given identities repeatedly, in any order, anywhere they are applicable in a term. It also uses other rules that have been previously declared to the system, and applies commutativity wisely to avoid looping. As a result, we can also prove the theorem as follows:
+
+We will discuss variations of `rw` and `simp` in the next chapter.
+
+The `calc` command can be configured for any relation that supports some form of transitivity. It can even combine different relations.
+
+You can “teach” `calc` new transitivity theorems by adding new instances of the `Trans` type class. Type classes are introduced later, but the following small example demonstrates how to extend the `calc` notation using new `Trans` instances.
+
+The example above also makes it clear that you can use `calc` even if you do not have an infix notation for your relation. Lean already includes the standard Unicode notation for divisibility (using `∣`, which can be entered as  or ), so the example above uses the ordinary vertical bar to avoid a conflict. In practice, this is not a good idea, as it risks confusion with the ASCII `|` used in the `match`` ... ``with` expression.
+
+With `calc`, we can write the proof in the last section in a more natural and perspicuous way.
+
+The alternative `calc` notation is worth considering here. When the first expression is taking this much space, using `_` in the first relation naturally aligns all relations:
+
+Here the left arrow before `Nat.add_assoc` tells rewrite to use the identity in the opposite direction. (You can enter it with  or use the ASCII equivalent, `<-`.) If brevity is what we are after, both `rw` and `simp` can do the job on their own:

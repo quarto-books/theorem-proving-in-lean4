@@ -1,0 +1,9 @@
+# Introduction {#Intro}
+
+{{< include intro/_computers-and-theorem-proving.qmd >}}
+
+{{< include intro/_about-lean.qmd >}}
+
+{{< include intro/_about-this-book.qmd >}}
+
+{{< include intro/_acknowledgments.qmd >}}

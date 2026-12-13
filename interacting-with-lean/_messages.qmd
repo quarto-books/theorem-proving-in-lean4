@@ -1,0 +1,22 @@
+## Messages {#messages}
+
+Lean produces three kinds of messages:
+
+Errors
+:   Errors are produced when an inconsistency in the code means that it can't be processed. Examples include syntax errors (e.g. a missing `)`) and type errors such as attempting to add a natural number to a function.
+
+Warnings
+:   Warnings describe potential problems with the code, such as the presence of `sorry`. Unlike with errors, the code is not meaningless; however, warnings deserve careful attention.
+
+Information
+:   Information doesn't indicate any problem with the code, and includes output from commands such as `#check` and `#eval`.
+
+Lean can check that a command produces the expected messages. If the messages match, then any errors are disregarded; this can be used to ensure that the right errors occur. If they don't, an error is produced. You can use the `#guard_msgs` command to indicate which messages are expected.
+
+Here is an example:
+
+Including a message category in parentheses after `#guard_msgs` causes it to check only the specified category, letting others through. In this example, `#eval` issues an error due to the presence of `sorry`, but the warning that is always issued for `sorry` is displayed as usual:
+
+Without the configuration, both messages are captured:
+
+Some examples in this book use `#guard_msgs` to indicate expected errors.

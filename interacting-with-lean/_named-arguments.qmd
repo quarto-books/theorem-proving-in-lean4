@@ -1,0 +1,9 @@
+## Named Arguments {#named-arguments}
+
+Named arguments enable you to specify an argument for a parameter by matching the argument with its name rather than with its position in the parameter list.  If you don't remember the order of the parameters but know their names, you can send the arguments in any order. You may also provide the value for an implicit parameter when Lean failed to infer it. Named arguments also improve the readability of your code by identifying what each argument represents.
+
+In the following examples, we illustrate the interaction between named and default arguments.
+
+You can use `..` to provide missing explicit arguments as `_`. This feature combined with named arguments is useful for writing patterns. Here is an example:
+
+Ellipses are also useful when explicit arguments can be automatically inferred by Lean, and we want to avoid a sequence of `_`s.

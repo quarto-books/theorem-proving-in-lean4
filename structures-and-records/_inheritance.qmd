@@ -1,0 +1,5 @@
+## Inheritance {#inheritance}
+
+We can *extend* existing structures by adding new fields. This feature allows us to simulate a form of *inheritance*.
+
+In the next example, we define a structure using multiple inheritance, and then define an object using objects of the parent structures.

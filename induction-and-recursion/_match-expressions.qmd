@@ -1,0 +1,11 @@
+## Match Expressions {#match-expressions}
+
+Lean also provides a compiler for `match`-`with` expressions found in many functional languages:
+
+This does not look very different from an ordinary pattern matching definition, but the point is that a `match` can be used anywhere in an expression, and with arbitrary arguments.
+
+Here is another example:
+
+Lean uses the `match` construct internally to implement pattern-matching in all parts of the system. Thus, all four of these definitions have the same net effect:
+
+These variations are equally useful for destructing propositions:

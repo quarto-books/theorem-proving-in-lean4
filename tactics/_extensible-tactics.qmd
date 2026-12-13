@@ -1,0 +1,3 @@
+## Extensible Tactics {#extensible-tactics}
+
+In the following example, we define the notation `triv` using the command `syntax`. Then, we use the command `macro_rules` to specify what should be done when `triv` is used. You can provide different expansions, and the tactic interpreter will try all of them until one succeeds:

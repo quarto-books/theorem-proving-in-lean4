@@ -1,0 +1,19 @@
+## More on the Proof Language {#more-on-the-proof-language}
+
+We have seen that keywords like `fun`, `have`, and `show` make it possible to write formal proof terms that mirror the structure of informal mathematical proofs. In this section, we discuss some additional features of the proof language that are often convenient.
+
+To start with, we can use anonymous `have` expressions to introduce an auxiliary goal without having to label it. We can refer to the last expression introduced in this way using the keyword `this`:
+
+Often proofs move from one fact to the next, so this can be effective in eliminating the clutter of lots of labels.
+
+When the goal can be inferred, we can also ask Lean instead to fill in the proof by writing `by assumption`:
+
+This tells Lean to use the `assumption` tactic, which, in turn, proves the goal by finding a suitable hypothesis in the local context. We will learn more about the `assumption` tactic in the next chapter.
+
+We can also ask Lean to fill in the proof by writing `‹p›`, where `p` is the proposition whose proof we want Lean to find in the context.  You can type these corner quotes using  and , respectively. The letter “f” is for “French,” since the Unicode symbols can also be used as French quotation marks. In fact, the notation is defined in Lean as follows:
+
+This approach is more robust than using `by assumption`, because the type of the assumption that needs to be inferred is given explicitly. It also makes proofs more readable. Here is a more elaborate example:
+
+Keep in mind that you can use the French quotation marks in this way to refer to *anything* in the context, not just things that were introduced anonymously. Its use is also not limited to propositions, though using it for data is somewhat odd:
+
+Later, we show how you can extend the proof language using the Lean macro system.

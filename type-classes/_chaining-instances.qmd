@@ -1,0 +1,15 @@
+## Chaining Instances {#chaining-instances}
+
+If that were the extent of type class inference, it would not be all that impressive; it would be simply a mechanism of storing a list of instances for the elaborator to find in a lookup table. What makes type class inference powerful is that one can *chain* instances. That is, an instance declaration can in turn depend on an implicit instance of a type class. This causes class inference to chain through instances recursively, backtracking when necessary, in a Prolog-like search.
+
+For example, the following definition shows that if two types `α` and `β` are inhabited, then so is their product:
+
+With this added to the earlier instance declarations, type class instance can infer, for example, a default element of `Nat × Bool`:
+
+Similarly, we can inhabit type function with suitable constant functions:
+
+As an exercise, try defining default instances for other types, such as `List` and `Sum` types.
+
+The Lean standard library contains the definition `inferInstance`. It has type `{α : Sort u} → [i : α] → α`, and is useful for triggering the type class resolution procedure when the expected type is an instance.
+
+You can use the command `#print` to inspect how simple `inferInstance` is.

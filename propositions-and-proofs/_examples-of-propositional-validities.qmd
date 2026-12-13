@@ -1,0 +1,49 @@
+## Examples of Propositional Validities {#examples-of-propositional-validities}
+
+Lean's standard library contains proofs of many valid statements of propositional logic, all of which you are free to use in proofs of your own. The following list includes a number of common identities.
+
+Commutativity:
+
+1. `p ∧ q ↔ q ∧ p`
+2. `p ∨ q ↔ q ∨ p`
+
+Associativity:
+
+3. `(p ∧ q) ∧ r ↔ p ∧ (q ∧ r)`
+4. `(p ∨ q) ∨ r ↔ p ∨ (q ∨ r)`
+
+Distributivity:
+
+5. `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`
+6. `p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r)`
+
+Other properties:
+
+7. `(p → (q → r)) ↔ (p ∧ q → r)`
+8. `((p ∨ q) → r) ↔ (p → r) ∧ (q → r)`
+9. `¬(p ∨ q) ↔ ¬p ∧ ¬q`
+10. `¬p ∨ ¬q → ¬(p ∧ q)`
+11. `¬(p ∧ ¬p)`
+12. `p ∧ ¬q → ¬(p → q)`
+13. `¬p → (p → q)`
+14. `(¬p ∨ q) → (p → q)`
+15. `p ∨ False ↔ p`
+16. `p ∧ False ↔ False`
+17. `¬(p ↔ ¬p)`
+18. `(p → q) → (¬q → ¬p)`
+
+These require classical reasoning:
+
+19. `(p → r ∨ s) → ((p → r) ∨ (p → s))`
+20. `¬(p ∧ q) → ¬p ∨ ¬q`
+21. `¬(p → q) → p ∧ ¬q`
+22. `(p → q) → (¬p ∨ q)`
+23. `(¬q → ¬p) → (p → q)`
+24. `p ∨ ¬p`
+25. `(((p → q) → p) → p)`
+
+The `sorry` identifier magically produces a proof of anything, or provides an object of any data type at all. Of course, it is unsound as a proof method—for example, you can use it to prove `False`—and Lean produces severe warnings when files use or import theorems which depend on it. But it is very useful for building long proofs incrementally. Start writing the proof from the top down, using `sorry` to fill in subproofs. Make sure Lean accepts the term with all the `sorry`'s; if not, there are errors that you need to correct. Then go back and replace each `sorry` with an actual proof, until no more remain.
+
+Here is another useful trick. Instead of using `sorry`, you can use an underscore `_` as a placeholder. Recall this tells Lean that the argument is implicit, and should be filled in automatically. If Lean tries to do so and fails, it returns with an error message “don't know how to synthesize placeholder,” followed by the type of the term it is expecting, and all the objects and hypotheses available in the context. In other words, for each unresolved placeholder, Lean reports the subgoal that needs to be filled at that point. You can then construct a proof by incrementally filling in these placeholders.
+
+For reference, here are two sample proofs of validities taken from the list above.

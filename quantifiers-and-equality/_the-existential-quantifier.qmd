@@ -1,0 +1,39 @@
+## The Existential Quantifier {#the-existential-quantifier}
+
+Finally, consider the existential quantifier, which can be written as either `exists x : α, p x` or `∃ x : α, p x`.  Both versions are actually notationally convenient abbreviations for a more long-winded expression, `Exists (fun x : α => p x)`, defined in Lean's library.
+
+As you should by now expect, the library includes both an introduction rule and an elimination rule. The introduction rule is straightforward: to prove `∃ x : α, p x`, it suffices to provide a suitable term `t` and a proof of `p t`. Here are some examples:
+
+We can use the anonymous constructor notation `⟨t, h⟩` for `Exists.intro t h`, when the type is clear from the context.
+
+Note that `Exists.intro` has implicit arguments: Lean has to infer the predicate `p : α → Prop` in the conclusion `∃ x, p x`.  This is not a trivial affair. For example, if we have `hg : g 0 0 = 0` and write `Exists.intro 0 hg`, there are many possible values for the predicate `p`, corresponding to the theorems `∃ x, g x x = x`, `∃ x, g x x = 0`, `∃ x, g x 0 = x`, etc. Lean uses the context to infer which one is appropriate. This is illustrated in the following example, in which we set the option `pp.explicit` to true to ask Lean's pretty-printer to show the implicit arguments.
+
+We can view `Exists.intro` as an information-hiding operation, since it hides the witness to the body of the assertion. The existential elimination rule, `Exists.elim`, performs the opposite operation. It allows us to prove a proposition `q` from `∃ x : α, p x`, by showing that `q` follows from `p w` for an arbitrary value `w`. Roughly speaking, since we know there is an `x` satisfying `p x`, we can give it a name, say, `w`. If `q` does not mention `w`, then showing that `q` follows from `p w` is tantamount to showing that `q` follows from the existence of any such `x`. Here is an example:
+
+It may be helpful to compare the exists-elimination rule to the or-elimination rule: the assertion `∃ x : α, p x` can be thought of as a big disjunction of the propositions `p a`, as `a` ranges over all the elements of `α`. Note that the anonymous constructor notation `⟨w, hw.right, hw.left⟩` abbreviates a nested constructor application; we could equally well have written `⟨``w``, ⟨``hw.right``, ``hw.left``⟩⟩`.
+
+Notice that an existential proposition is very similar to a sigma type, as described in dependent types section.  The difference is that existential propositions are *propositions*, while sigma types are *types*. Otherwise, they are very similar. Given a predicate `p : α → Prop` and a family of types `β : α → Type`, for a term `a : α` with `h : p a` and `h' : β a`, the term `Exists.intro a h` has type `(∃ x : α, p x) : Prop`, while `Sigma.mk a h'` has type `(Σ x : α, β x)`. The similarity between `∃` and `Σ` is another instance of the *Curry-Howard isomorphism*.
+
+Lean provides a more convenient way to eliminate from an existential quantifier with the `match` expression:
+
+The `match` expression is part of Lean's function definition system, which provides convenient and expressive ways of defining complex functions.  Once again, it is the *Curry-Howard isomorphism* that allows us to co-opt this mechanism for writing proofs as well.  The `match` statement “destructs” the existential assertion into the components `w` and `hw`, which can then be used in the body of the statement to prove the proposition. We can annotate the types used in the match for greater clarity:
+
+We can even use the match statement to decompose the conjunction at the same time:
+
+Lean also provides a pattern-matching `let` expression:
+
+This is essentially just alternative notation for the `match` construct above. Lean will even allow us to use an implicit `match` in the `fun` expression:
+
+We will see in [Induction and Recursion](induction-and-recursion.qmd#induction-and-recursion) that all these variations are instances of a more general pattern-matching construct.
+
+In the following example, we define `IsEven a` as `∃ b, a = 2 * b`, and then we show that the sum of two even numbers is an even number.
+
+Using the various gadgets described in this chapter—the match statement, anonymous constructors, and the `rewrite` tactic, we can write this proof concisely as follows:
+
+Just as the constructive “or” is stronger than the classical “or,” so, too, is the constructive “exists” stronger than the classical “exists”. For example, the following implication requires classical reasoning because, from a constructive standpoint, knowing that it is not the case that every `x` satisfies `¬ p` is not the same as having a particular `x` that satisfies `p`.
+
+What follows are some common identities involving the existential quantifier. In the exercises below, we encourage you to prove as many as you can. We also leave it to you to determine which are nonconstructive, and hence require some form of classical reasoning.
+
+Notice that the second example and the last two examples require the assumption that there is at least one element `a` of type `α`.
+
+Here are solutions to two of the more difficult ones:

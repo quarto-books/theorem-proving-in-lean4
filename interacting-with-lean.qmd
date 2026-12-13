@@ -1,0 +1,35 @@
+# Interacting with Lean {#Theorem-Proving-in-Lean-4--Interacting-with-Lean}
+
+You are now familiar with the fundamentals of dependent type theory, both as a language for defining mathematical objects and a language for constructing proofs. The one thing you are missing is a mechanism for defining new data types. We will fill this gap in the next chapter, which introduces the notion of an *inductive data type*. But first, in this chapter, we take a break from the mechanics of type theory to explore some pragmatic aspects of interacting with Lean.
+
+Not all of the information found here will be useful to you right away. We recommend skimming this section to get a sense of Lean's features, and then returning to it as necessary.
+
+{{< include interacting-with-lean/_messages.qmd >}}
+
+{{< include interacting-with-lean/_importing-files.qmd >}}
+
+{{< include interacting-with-lean/_more-on-sections.qmd >}}
+
+{{< include interacting-with-lean/_more-on-namespaces.qmd >}}
+
+{{< include interacting-with-lean/_attributes.qmd >}}
+
+{{< include interacting-with-lean/_more-on-implicit-arguments.qmd >}}
+
+{{< include interacting-with-lean/_notation.qmd >}}
+
+{{< include interacting-with-lean/_coercions.qmd >}}
+
+{{< include interacting-with-lean/_displaying-information.qmd >}}
+
+{{< include interacting-with-lean/_setting-options.qmd >}}
+
+{{< include interacting-with-lean/_using-the-library.qmd >}}
+
+{{< include interacting-with-lean/_auto-bound-implicit-arguments.qmd >}}
+
+{{< include interacting-with-lean/_implicit-lambdas.qmd >}}
+
+{{< include interacting-with-lean/_sugar-for-simple-functions.qmd >}}
+
+{{< include interacting-with-lean/_named-arguments.qmd >}}

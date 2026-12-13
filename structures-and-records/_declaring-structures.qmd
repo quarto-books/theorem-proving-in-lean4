@@ -1,0 +1,29 @@
+## Declaring Structures {#declaring-structures}
+
+The structure command is essentially a “front end” for defining inductive data types. Every `structure` declaration introduces a namespace with the same name. The general form is as follows:
+
+```
+    structure <name> <parameters> <parent-structures> where
+      <constructor> :: <fields>
+
+```
+
+Most parts are optional. Here is an example:
+
+Values of type `Point` are created using `Point.mk a b`, and the fields of a point `p` are accessed using `Point.x p` and `Point.y p` (but `p.x` and `p.y` also work, see below). The structure command also generates useful recursors and theorems. Here are some of the constructions generated for the declaration above.
+
+If the constructor name is not provided, then a constructor is named `mk` by default.
+
+Here are some simple theorems and expressions that use the generated constructions. As usual, you can avoid the prefix `Point` by using the command `open Point`.
+
+Given `p : Point Nat`, the dot notation `p.x` is shorthand for `Point.x p`. This provides a convenient way of accessing the fields of a structure.
+
+The dot notation is convenient not just for accessing the projections of a record, but also for applying functions defined in a namespace with the same name. Recall from the [Conjunction section](propositions-and-proofs.qmd#conjunction) if `p` has type `Point`, the expression `p.foo` is interpreted as `Point.foo p`, assuming that the first non-implicit argument to `foo` has type `Point`. The expression `p.add q` is therefore shorthand for `Point.add p q` in the example below.
+
+In the next chapter, you will learn how to define a function like `add` so that it works generically for elements of `Point α` rather than just `Point Nat`, assuming `α` has an associated addition operation.
+
+More generally, given an expression `p.foo x y z` where `p : Point`, Lean will insert `p` at the first argument to `Point.foo` of type `Point`. For example, with the definition of scalar multiplication below, `p.smul 3` is interpreted as `Point.smul 3 p`.
+
+It is common to use a similar trick with the `List.map` function, which takes a list as its second non-implicit argument:
+
+Here `xs.map f` is interpreted as `List.map f xs`.

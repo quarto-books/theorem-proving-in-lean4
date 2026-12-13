@@ -1,0 +1,9 @@
+## Local recursive declarations {#local-recursive-declarations}
+
+You can define local recursive declarations using the `let rec` keyword.
+
+Lean creates an auxiliary declaration for each `let rec`. In the example above, it created the declaration `replicate.loop` for the `let rec loop` occurring at `replicate`. Note that, Lean “closes” the declaration by adding any local variable occurring in the `let rec` declaration as additional parameters. For example, the local variable `a` occurs at `let rec loop`.
+
+You can also use `let rec` in tactic mode and for creating proofs by induction.
+
+You can also introduce auxiliary recursive declarations using `where` clause after your definition. Lean converts them into a `let rec`.

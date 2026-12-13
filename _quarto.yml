@@ -1,0 +1,29 @@
+project:
+  type: book
+
+book:
+  title: "Theorem Proving in Lean 4"
+  author:
+    - "Jeremy Avigad"
+    - "Leonardo de Moura"
+    - "Soonho Kong"
+    - "Sebastian Ullrich"
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - dependent-type-theory.qmd
+    - propositions-and-proofs.qmd
+    - quantifiers-and-equality.qmd
+    - tactics.qmd
+    - interacting-with-lean.qmd
+    - inductive-types.qmd
+    - induction-and-recursion.qmd
+    - structures-and-records.qmd
+    - type-classes.qmd
+    - conv.qmd
+    - axioms-and-computation.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true

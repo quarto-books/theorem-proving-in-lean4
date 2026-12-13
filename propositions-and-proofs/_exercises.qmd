@@ -1,0 +1,7 @@
+## Exercises {#Theorem-Proving-in-Lean-4--Propositions-and-Proofs--Exercises}
+
+Prove the following identities, replacing the `sorry` placeholders with actual proofs.
+
+Prove the following identities, replacing the `sorry` placeholders with actual proofs. These require classical reasoning.
+
+Prove `¬(p ↔ ¬p)` without using classical logic.

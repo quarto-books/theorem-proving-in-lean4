@@ -1,0 +1,5 @@
+## Scoped Instances {#scoped-instances}
+
+You can also declare scoped instances in namespaces. This kind of instance is only active when you are inside of the namespace or open the namespace.
+
+You can use the command `open scoped`` <namespace>` to activate scoped attributes but will not “open” the names from the namespace.

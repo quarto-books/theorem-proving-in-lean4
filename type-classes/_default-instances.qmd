@@ -1,0 +1,11 @@
+## Default Instances {#default-instances}
+
+In the class `HMul`, the parameters `α` and `β` are treated as input values. Thus, type class synthesis only starts after these two types are known. This may often be too restrictive.
+
+The instance `HMul` is not synthesized by Lean because the type of `y` has not been provided. However, it is natural to assume that the type of `y` and `x` should be the same in this kind of situation. We can achieve exactly that using *default instances*.
+
+By tagging the instance above with the attribute `[default_instance]`, we are instructing Lean to use this instance on pending type class synthesis problems. The actual Lean implementation defines homogeneous and heterogeneous classes for arithmetical operators. Moreover, `a + b`, `a * b`, `a - b`, `a / b`, and `a % b` are notations for the heterogeneous versions. The instance `OfNat Nat n` is the default instance (with priority 100) for the `OfNat` class. This is why the numeral `2` has type `Nat` when the expected type is not known. You can define default instances with higher priority to override the builtin ones.
+
+Priorities are also useful to control the interaction between different default instances. For example, suppose `xs` has type `List α`. When elaborating `xs.map (fun x => 2 * x)`, we want the homogeneous instance for multiplication to have higher priority than the default instance for `OfNat α 2`. This is particularly important when we have implemented only the instance `HMul α α α`, and did not implement `HMul Nat α α`. Now, we reveal how the notation `a * b` is defined in Lean.
+
+The `Mul` class is convenient for types that only implement the homogeneous multiplication.

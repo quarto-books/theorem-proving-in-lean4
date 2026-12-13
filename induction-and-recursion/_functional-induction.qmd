@@ -1,0 +1,29 @@
+## Functional Induction {#functional-induction}
+
+Lean generates bespoke induction principles for recursive functions. These induction principles follow the recursive structure of the function's definition, rather than the structure of the datatype. Proofs about functions typically follow the recursive structure of the function itself, so these induction principles allow statements about the function to be proved more conveniently.
+
+For example, using the functional induction principle for `ack` to prove that the result is always greater than `0` requires one case for each arm of the pattern match in `ack`:
+
+In , the goal is:
+
+The `y + 1` in the goal corresponds to the value returned in the first case of `ack`.
+
+In , the goal is:
+
+The `ack x 1` in the goal corresponds to the value of `ack` applied to the pattern variables `x + 1` and `0` returned in the second case of `ack`. This term is automatically simplified to the right-hand side. Happily, the inductive hypothesis `ih : ack x 1 > 0` corresponds to the recursive call, which is exactly the answer returned in this case.
+
+In , the goal is:
+
+The `ack x (ack (x + 1) y)` in the goal corresponds to the value returned in the third case of `ack`, when `ack` applied to `x + 1` and `y + 1` has been reduced. The inductive hypotheses `ih1 : ack (x + 1) y > 0` and `ih2 : ack x (ack (x + 1) y) > 0` correspond to the recursive calls, with `ih1` matching the nested recursive call. Once again, the induction hypothesis is suitable.
+
+Using `fun_induction ack` results in goals and induction hypotheses that match the recursive structure of `ack`. As a result, the proof can be a single line:
+
+There is also a `fun_cases` tactic which is analogous to the `cases` tactic. It generates a case for each branch in a function's control flow. Both it and `fun_induction` additionally provide assumptions that rule out the paths that were not taken.
+
+This function `f` represents a five-way Boolean disjunction:
+
+To prove that it is disjunction, the last case requires knowledge that none of the arguments are `true`. This knowledge is provided by the tactic:
+
+Each case includes an assumption that rules out the prior cases:
+
+The `simp_all` tactic, which simplifies all the assumptions and the goal together, can dispatch all cases:

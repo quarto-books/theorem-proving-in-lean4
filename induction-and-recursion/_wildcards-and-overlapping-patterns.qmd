@@ -1,0 +1,19 @@
+## Wildcards and Overlapping Patterns {#wildcards-and-overlapping-patterns}
+
+Consider one of the examples from the last section:
+
+An alternative presentation is:
+
+In the second presentation, the patterns overlap; for example, the pair of arguments `0, 0` matches all three cases. But Lean handles the ambiguity by using the first applicable equation, so in this example the net result is the same. In particular, the following equations hold definitionally:
+
+Since the values of `m` and `n` are not needed, we can just as well use wildcard patterns instead.
+
+You can check that this definition of `foo` satisfies the same definitional identities as before.
+
+Some functional programming languages support *incomplete patterns*. In these languages, the interpreter produces an exception or returns an arbitrary value for incomplete cases. We can simulate the arbitrary value approach using the `Inhabited` type class. Roughly, an element of `Inhabited α` is a witness to the fact that there is an element of `α`; in [the chapter on type classes](type-classes.qmd#type-classes) we will see that Lean can be instructed that suitable base types are inhabited, and can automatically infer that other constructed types are inhabited. On this basis, the standard library provides a default element, `default`, of any inhabited type.
+
+We can also use the type `Option α` to simulate incomplete patterns. The idea is to return `some a` for the provided patterns, and use `none` for the incomplete cases. The following example demonstrates both approaches.
+
+The equation compiler is clever. If you leave out any of the cases in the following definition, the error message will let you know what has not been covered.
+
+It will also use an `if`` ... ``then`` ... ``else` instead of a `casesOn` in appropriate situations.

@@ -1,0 +1,5 @@
+## Propositional Extensionality {#propositional-extensionality}
+
+Propositional extensionality is the following axiom:
+
+It asserts that when two propositions imply one another, they are actually equal. This is consistent with set-theoretic interpretations in which any element `a : Prop` is either empty or the singleton set $\{\ast\}$, for some distinguished element $\ast$. The axiom has the effect that equivalent propositions can be substituted for one another in any context:

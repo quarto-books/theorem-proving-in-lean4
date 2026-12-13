@@ -1,0 +1,7 @@
+## Pattern matching {#pattern-matching-conv}
+
+Navigation using the above commands can be tedious. One can shortcut it using pattern matching as follows:
+
+which is just syntax sugar for
+
+Of course, wildcards are allowed:
