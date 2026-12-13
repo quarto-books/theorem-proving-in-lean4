@@ -15,8 +15,48 @@ Lean can check that a command produces the expected messages. If the messages ma
 
 Here is an example:
 
+```lean
+/--
+error: Type mismatch
+  "Not a number"
+has type
+  String
+but is expected to have type
+  Nat
+-/
+#guard_msgs in
+def x : Nat := "Not a number"
+```
+
 Including a message category in parentheses after `#guard_msgs` causes it to check only the specified category, letting others through. In this example, `#eval` issues an error due to the presence of `sorry`, but the warning that is always issued for `sorry` is displayed as usual:
 
+```lean
+/--
+error: Aborting evaluation since the expression depends on the
+'sorry' axiom, which can lead to runtime instability and crashes.
+
+To attempt to evaluate anyway despite the risks, use the '#eval!'
+command.
+-/
+#guard_msgs(error) in
+#eval (sorry : Nat)
+-- warning: declaration uses `sorry`
+```
+
 Without the configuration, both messages are captured:
+
+```lean
+/--
+error: Aborting evaluation since the expression depends on the 'sorry'
+axiom, which can lead to runtime instability and crashes.
+
+To attempt to evaluate anyway despite the risks, use the '#eval!'
+command.
+---
+warning: declaration uses `sorry`
+-/
+#guard_msgs in
+#eval (sorry : Nat)
+```
 
 Some examples in this book use `#guard_msgs` to indicate expected errors.

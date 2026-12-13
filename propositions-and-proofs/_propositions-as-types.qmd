@@ -4,7 +4,44 @@ One strategy for proving assertions about objects defined in the language of dep
 
 For example, we could introduce a new type, `Prop`, to represent propositions, and introduce constructors to build new propositions from others.
 
+```lean
+#check And
+-- And (a b : Prop) : Prop
+
+#check Or
+-- Or (a b : Prop) : Prop
+
+#check Not
+-- Not (a : Prop) : Prop
+
+#check Implies
+-- Implies (p q : Prop) : Prop
+
+variable (p q r : Prop)
+
+#check And p q
+-- p ∧ q : Prop
+
+#check Or (And p q) r
+-- p ∧ q ∨ r : Prop
+
+#check Implies (And p q) (And q p)
+-- Implies (p ∧ q) (q ∧ p) : Prop
+```
+
 We could then introduce, for each element `p : Prop`, another type `Proof p`, for the type of proofs of `p`.  An “axiom” would be a constant of such a type.
+
+```lean
+#check Proof
+-- Proof (p : Prop) : Type
+
+axiom and_commut (p q : Prop) : Proof (Implies (And p q) (And q p))
+
+variable (p q : Prop)
+
+#check and_commut p q
+-- and_commut p q : Proof (Implies (p ∧ q) (q ∧ p))
+```
 
 In addition to axioms, however, we would also need rules to build new proofs from old ones. For example, in many proof systems for propositional logic, we have the rule of *modus ponens*:
 
@@ -12,11 +49,22 @@ In addition to axioms, however, we would also need rules to build new proofs fro
 
 We could represent this as follows:
 
+```lean
+axiom modus_ponens (p q : Prop) :
+  Proof (Implies p q) → Proof p →
+  Proof q
+```
+
 Systems of natural deduction for propositional logic also typically rely on the following rule:
 
 > Suppose that, assuming `p` as a hypothesis, we have a proof of `q`. Then we can “cancel” the hypothesis and obtain a proof of `Implies p q`.
 
 We could render this as follows:
+
+```lean
+axiom implies_intro (p q : Prop) :
+  (Proof p → Proof q) → Proof (Implies p q)
+```
 
 This approach would provide us with a reasonable way of building assertions and proofs. Determining that an expression `t` is a correct proof of assertion `p` would then simply be a matter of checking that `t` has type `Proof p`.
 
